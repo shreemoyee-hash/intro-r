@@ -1,0 +1,197 @@
+getwd()
+setwd("C:/Users/[your name]/Desktop/R_workshop")
+ls()
+
+Protein_expression <- read.table("Protein_expression.txt") 
+write.table(Protein_expression, "text_file.txt") 
+write.csv(Protein_expression, "text_file.csv")
+Protein_expression <- read.csv("text_file.csv")
+save(Protein_expression, file = "Protein_expression.Rdata") 
+load("Protein_expression.RData") 
+ls()
+
+a<-c(1, 9, 12)
+a
+a<-seq(1,5,0.5)
+a
+a<-rep(1:6, times=3)
+a
+a<-rep(1:6, each=3) 
+a
+
+b<-sort(a)
+b
+b<-rev(a)  
+b
+b<-table(a)
+b
+b<-unique(a)
+b
+
+a
+a[9] 
+a[-9] 
+a[3:8]
+a[-(3:8)] 
+a[c(2, 4)]
+a[a == 6]
+a[a > 1]
+length(a[a > 1])  
+a[a %in%  c(1, 4)] 
+d<-c(rep('dog',3),rep('cat',3))
+d
+d[d=='dog']
+
+a
+e<-matrix(a,nrow=6)
+e
+e[4,]
+e[,3]
+e[4,3]
+e[,-3]
+
+f<- list(numbers = a, pets = d) 
+f
+f$pets
+f[[2]]
+
+g<- data.frame(numbers = a[1:6], pets = d) 
+g
+g$numbers
+g[[1]]
+
+8+8
+8-8
+8*8
+3==3
+3=3
+3==5
+3!=5
+3<5
+5<3
+5>3; 3>5
+3<=5; 5<=3
+5>=3; 3>=5
+
+sqrt(8)
+sqrt 8
+sqrt(8
+)
+squareroot(8)
+2^2
+2^3
+10^3
+2^-1
+2^-2
+2^(1/2)
+2^1/2
+2^0.5
+2^(-0.5)
+log(4,base=2)
+log(4,2)
+log(1000,10)
+log10(1000)
+log(10)
+log(10,base=exp(1))
+exp(2.302585)
+exp(1)
+
+Protein_expression =read.delim("Protein_expression.txt")
+class(Protein_expression)
+ls()
+colnames(Protein_expression)
+class(Protein_expression)
+dim(Protein_expression)
+head(Protein_expression)
+tail(Protein_expression)
+attach(Protein_expression)
+names(Protein_expression)
+length(vegfrec2)
+min(vegfrec2)
+max(vegfrec2)
+range(vegfrec2)
+mean(vegfrec2)
+median(vegfrec2)
+quantile(vegfrec2)
+quantile(vegfrec2,0.9)
+IQR(vegfrec2)
+var(vegfrec2)
+sd(vegfrec2)
+summary(Protein_expression)
+by(Protein_expression,Treatment_type,summary)
+
+dim(Protein_expression)
+Treatment_type
+controls_vegfrec2<- vegfrec2[1:5]
+treatments_f_vegfrec2<- vegfrec2[31:35]
+t.test(controls_vegfrec2,mu=2000)
+t.test(controls_vegfrec2, treatments_f_vegfrec2,var.equal=TRUE)
+var(controls_vegfrec2)
+var(treatments_f_vegfrec2)
+var.test(controls_vegfrec2,treatments_f_vegfrec2)
+t.test(controls_vegfrec2,treatments_f_vegfrec2, var.equal=FALSE)
+t.test(controls_vegfrec2, treatments_f_vegfrec2,paired=TRUE)
+
+hist(CASP8)
+hist(egfr)
+hist(egfr,xlab="Florescent units",main="EGFR Expression",col="grey") 
+?hist
+boxplot(egfr~Treatment_type)
+boxplot(egfr~Treatment_type,xlab="Treatment Type",ylab="EGFR Expression")
+?bloxplot
+plot(egfr,CASP8)
+pca <- prcomp(Protein_expression[4:75], scale=T)
+mycolors <- c("red", "green", "blue", "magenta","black","brown","grey")
+plot(pca$x,type="n"); text(pca$x,as.matrix(Treatment_type), cex=0.8, col = mycolors[sort(rep(1:7, 5))])
+
+x
+x<-matrix(0,72,2)
+for(i in 4:75)
+{
+x[i-3,1]<-colnames(Protein_expression[i])
+controls <- Protein_expression[1:5,i]
+treatment_a<- Protein_expression[6:10,i]
+x[i-3,2]<-t.test(controls,treatment_a, var.equal=FALSE)$p.value
+}
+x
+y<-cbind(x,as.matrix(p.adjust(x[,2],method="BH")))
+colnames(y)<-c("Protein","p-value","adjusted p-value")
+y
+
+x<-matrix(0,72,2)
+i<-4
+while(i < 76)
+{
+x[i-3,1]<-colnames(Protein_expression[i])
+controls <- Protein_expression[1:5,i]
+treatment_a<- Protein_expression[6:10,i]
+x[i-3,2]<-t.test(controls,treatment_a, var.equal=FALSE)$p.value
+i<-i+1
+}
+y<-cbind(x,as.matrix(p.adjust(x[,2],method="BH")))
+colnames(y)<-c("Protein","p-value","adjusted p-value")
+y
+
+for(i in 1:72)
+{ 
+if(y[i,3] < 0.05)
+{
+print(y[i,])
+} else {
+next
+}
+}
+
+Norm_function<-function(x){
+norm<-x/mean(Protein_expression[,4])
+return(norm)
+}
+for(i in 4:75) {
+print(Norm_function(Protein_expression[,i]))
+}
+
+
+
+
+
+
